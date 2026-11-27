@@ -1,3 +1,120 @@
-<Solution>
-  <Project Path="ejercicioParaVideo/ejercicioParaVideo.csproj" />
-</Solution>
+using System;
+
+namespace RotarVector
+{
+    class Program
+    {
+        const int N = 6; // tamano fijo del vector (6 vigilantes/casillas)
+
+        static void Main(string[] args)
+        {
+            int[] original = new int[N]; // vector que el usuario captura
+            int[] rotado = new int[N];   // vector donde se guarda el resultado rotado
+
+            // ----- ENTRADA -----
+            Console.WriteLine("=== Ejercicio #10: Rotar un vector una posicion ===");
+            Console.WriteLine();
+            Console.WriteLine("Captura los 6 valores del vector:");
+
+            for (int i = 0; i < N; i++)
+            {
+                // Se concatena con + para armar el texto "Elemento [i]: "
+                Console.Write("Elemento [" + i + "]: ");
+                original[i] = int.Parse(Console.ReadLine()); // ReadLine da texto, Parse lo convierte a int
+            }
+
+            // ----- ROTACION UNA POSICION A LA DERECHA -----
+            // El ultimo elemento pasa a la casilla 0, y todos los demas se recorren
+            // una posicion. La relacion de indices (segun la pista) es:
+            //   rotado[0] = original[N - 1]
+            //   rotado[i] = original[i - 1]   para i = 1 .. N-1
+            rotado[0] = original[N - 1]; // la casilla 0 es especial: recibe el ultimo elemento
+            for (int i = 1; i < N; i++)  // de la 1 a la 5, cada casilla recibe a la anterior
+            {
+                rotado[i] = original[i - 1];
+            }
+
+            // ----- SALIDA -----
+            Console.WriteLine();
+            Console.WriteLine("Vector original:");
+            MostrarVector(original);
+
+            Console.WriteLine();
+            Console.WriteLine("Vector rotado (1 posicion a la derecha):");
+            MostrarVector(rotado);
+
+            // ----- RETO EXTRA: ROTAR K POSICIONES -----
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine("--- Reto extra ---");
+            Console.Write("Ingresa k (numero de posiciones a rotar): ");
+            int k = int.Parse(Console.ReadLine());
+
+            int[] rotadoK = RotarKPosiciones(original, k); // reutilizamos la funcion general
+
+            Console.WriteLine();
+            Console.WriteLine("Vector rotado " + k + " posiciones a la derecha:");
+            MostrarVector(rotadoK);
+
+            // Comprobacion pedida: con k = N (en este caso 6), el vector debe quedar igual al original
+            // porque dar una vuelta completa (6 posiciones) regresa cada elemento a su lugar
+            Console.WriteLine();
+            Console.WriteLine("Comprobando con k = 6 (debe regresar el vector original)...");
+            int[] rotado6 = RotarKPosiciones(original, N);
+            MostrarVector(rotado6);
+
+            bool esIgual = VectoresIguales(original, rotado6); // compara elemento por elemento
+
+            // if/else normal para mostrar el resultado de la comprobacion
+            if (esIgual)
+            {
+                Console.WriteLine("Correcto: con k = 6 el vector rotado es identico al original.");
+            }
+            else
+            {
+                Console.WriteLine("Algo no cuadra: con k = 6 el vector deberia ser igual al original.");
+            }
+
+            Console.WriteLine();
+            Console.WriteLine("Presiona una tecla para salir...");
+            Console.ReadKey();
+        }
+
+        // Rota el vector 'origen' k posiciones a la derecha usando el operador modulo.
+        // Formula (de la pista del ejercicio): rotado[(i + k) % N] = original[i]
+        static int[] RotarKPosiciones(int[] origen, int k)
+        {
+            int[] resultado = new int[N]; // aqui se arma el vector rotado
+
+            for (int i = 0; i < N; i++) // recorremos cada casilla del vector original
+            {
+                // el modulo (%) hace que, al pasarnos de la ultima casilla (N-1),
+                // el indice "de la vuelta" al inicio del vector, como las horas de un reloj
+                int nuevoIndice = (i + k) % N;
+                resultado[nuevoIndice] = origen[i];
+            }
+
+            return resultado;
+        }
+
+        // Imprime en una sola linea todos los valores de un vector, separados por espacio
+        static void MostrarVector(int[] v)
+        {
+            for (int i = 0; i < v.Length; i++)
+            {
+                Console.Write(v[i] + " ");
+            }
+            Console.WriteLine(); // salto de linea al terminar de mostrar el vector
+        }
+
+        // Compara dos vectores casilla por casilla; si encuentra una diferencia, ya no son iguales
+        static bool VectoresIguales(int[] a, int[] b)
+        {
+            for (int i = 0; i < a.Length; i++)
+            {
+                if (a[i] != b[i]) return false;
+            }
+            return true;
+        }
+    }
+}
