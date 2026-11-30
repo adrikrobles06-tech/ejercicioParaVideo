@@ -1,0 +1,99 @@
+using System;
+
+namespace RotarVector
+{
+    class Program
+    {
+        const int N = 6; 
+
+        static void Main(string[] args)
+        {
+            int[] original = new int[N]; 
+            int[] rotado = new int[N];   
+
+            Console.WriteLine("Ejercicio 10: Rotar un vector una posicion");
+            Console.WriteLine("Captura los 6 valores del vector:");
+
+            for (int i = 0; i < N; i++)
+            {
+                Console.Write("Elemento [" + i + "]: ");
+                original[i] = Convert.ToInt32(Console.ReadLine());
+            }
+
+            // ROTACION UNA POSICION A LA DERECHA 
+            //   rotado[0] = original[N - 1]
+            //   rotado[i] = original[i - 1]   para i = 1 .. N-1
+            rotado[0] = original[N - 1]; 
+
+            for (int i = 1; i < N; i++)  
+            {
+                rotado[i] = original[i - 1];
+            }
+
+            Console.WriteLine("Vector original:");
+            MostrarVector(original);
+
+            Console.WriteLine("Vector rotado (1 posicion a la derecha):");
+            MostrarVector(rotado);
+
+            //ROTAR K POSICIONES
+           
+            Console.WriteLine("Reto extra");
+            Console.Write("Ingresa k (numero de posiciones a rotar): ");
+            int k = Convert.ToInt32(Console.ReadLine());
+
+
+        int[] rotadoK = RotarKPosiciones(original, k);
+            Console.WriteLine("Vector rotado " + k + " posiciones a la derecha:");
+            MostrarVector(rotadoK);
+
+ 
+            Console.WriteLine("Comprobando con k = 6 (debe regresar el vector original)...");
+            int[] rotado6 = RotarKPosiciones(original, N);
+            MostrarVector(rotado6);
+
+            bool esIgual = VectoresIguales(original, rotado6); // compara elemento por elemento
+
+            //para mostrar el resultado de la comprobacion
+            if (esIgual)
+            {
+                Console.WriteLine("Correcto: con k = 6 el vector rotado es identico al original.");
+            }
+            else
+            {
+                Console.WriteLine("Algo no cuadra: con k = 6 el vector deberia ser igual al original.");
+            }
+        }
+        // Formula: rotado[(i + k) % N] = original[i]
+        static int[] RotarKPosiciones(int[] origen, int k)
+        {
+            int[] resultado = new int[N]; // aqui se arma el vector rotado
+
+            for (int i = 0; i < N; i++) // recorremos cada casilla del vector original
+            {
+                // el modulo (%) hace que, al pasarnos de la ultima casilla (N-1),
+                // el indice "de la vuelta" al inicio del vector, como las horas de un reloj
+                int nuevoIndice = (i + k) % N;
+                resultado[nuevoIndice] = origen[i];
+            }
+
+            return resultado;
+        }
+        static void MostrarVector(int[] v)
+        {
+            for (int i = 0; i < v.Length; i++)
+            {
+                Console.Write(v[i] + " ");
+            }
+        }
+        // Compara dos vectores casilla por casilla
+        static bool VectoresIguales(int[] a, int[] b)
+        {
+            for (int i = 0; i < a.Length; i++)
+            {
+                if (a[i] != b[i]) return false;
+            }
+            return true;
+        }
+    }
+}
