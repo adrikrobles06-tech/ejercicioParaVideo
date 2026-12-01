@@ -5,10 +5,12 @@ namespace RotarVector // Espacio de nombres del programa.
 {
     class Program // Clase principal.
     {
-        const int N = 6; // Constante que establece el tamaño del vector.
+        
 
         static void Main(string[] args) // Método principal donde inicia el programa.
         {
+            const int N = 6; // Constante que establece el tamaño del vector.
+
             // Declaración de los vectores.
             int[] original = new int[N]; // Almacena los valores del usuario.
             int[] rotado = new int[N]; // Almacena los valores rotados.
