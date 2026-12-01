@@ -4,10 +4,12 @@ namespace RotarVector
 {
     class Program
     {
-        const int N = 6; 
+       
 
         static void Main(string[] args)
         {
+            const int N = 6; 
+
             int[] original = new int[N]; 
             int[] rotado = new int[N];   
 
