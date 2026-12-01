@@ -1,100 +1,103 @@
-using System; // Permite utilizar funciones de entrada y salida como Console.
 
-namespace RotarVector // Espacio de nombres que organiza el programa.
+using System; // Permite utilizar funciones de entrada y salida.
+
+namespace RotarVector // Espacio de nombres del programa.
 {
-    class Program // Clase principal del programa.
+    class Program // Clase principal.
     {
-        const int N = 6; // Constante que establece que el vector tendrá 6 elementos.
+        const int N = 6; // Constante que establece el tamaño del vector.
 
-        static void Main(string[] args) // Método principal donde comienza la ejecución.
+        static void Main(string[] args) // Método principal donde inicia el programa.
         {
-            // Declaración de los dos vectores de números enteros.
-            int[] original = new int[N]; // Almacena los valores introducidos por el usuario.
-            int[] rotado = new int[N]; // Almacena los valores después de la rotación.
+            // Declaración de los vectores.
+            int[] original = new int[N]; // Almacena los valores del usuario.
+            int[] rotado = new int[N]; // Almacena los valores rotados.
 
-            // Solicitud de los valores al usuario.
+            // Captura de los 6 valores.
             Console.WriteLine("Captura los 6 valores:");
 
-            // Ciclo for para capturar los 6 elementos del vector.
-            for (int i = 0; i < N; i++)
+            for (int i = 0; i < N; i++) // Ciclo que se repite 6 veces.
             {
-                Console.Write("Elemento [" + i + "]: "); // Indica qué elemento se debe introducir.
-                original[i] = int.Parse(Console.ReadLine()); // Lee el dato, lo convierte a entero y lo guarda.
+                Console.Write($"Elemento [{i}]: ");
+                original[i] = Convert.ToInt32(Console.ReadLine());
             }
 
             // Rotación de una posición a la derecha.
             rotado[0] = original[N - 1]; // El último elemento pasa a la primera posición.
 
-            // Recorre las posiciones restantes del vector.
-            for (int i = 1; i < N; i++)
+            for (int i = 1; i < N; i++) // Recorre las posiciones restantes.
             {
                 rotado[i] = original[i - 1]; // Cada posición recibe el elemento anterior.
             }
 
-            // Impresión del vector original y del vector rotado.
+            // Mostrar los vectores.
             Console.WriteLine("Vector original:");
-            MostrarVector(original); // Llama al método que muestra los elementos del vector.
+            MostrarVector(original);
 
             Console.WriteLine("Vector rotado:");
-            MostrarVector(rotado); // Muestra el vector después de la rotación.
+            MostrarVector(rotado);
 
-            // Captura de la cantidad de posiciones que se desean rotar.
+            // Captura de la cantidad de posiciones a rotar.
             Console.Write("Ingresa k: ");
-            int k = int.Parse(Console.ReadLine()); // Lee y convierte el valor de k a entero.
+            int k = Convert.ToInt32(Console.ReadLine());
 
-            // Llamada al método que realiza la rotación de k posiciones.
+            // Rotación de k posiciones.
             int[] resultado = RotarKPosiciones(original, k);
 
-            Console.WriteLine("Vector rotado " + k + " posiciones:");
-            MostrarVector(resultado); // Muestra el resultado de la rotación.
+            Console.WriteLine($"Vector rotado {k} posiciones:");
+            MostrarVector(resultado);
 
-            // Comprobación de la rotación completa de 6 posiciones.
+            // Comprobación con k = 6.
             int[] comprobacion = RotarKPosiciones(original, N);
 
-            bool igual = true; // Variable booleana que indica si los vectores son iguales.
+            bool igual = true; // Indica si los vectores son iguales.
 
-            // Ciclo para comparar los elementos de ambos vectores.
-            for (int i = 0; i < N; i++)
+            for (int i = 0; i < N; i++) // Recorre los elementos para compararlos.
             {
-                if (original[i] != comprobacion[i]) // Comprueba si existe alguna diferencia.
+                if (original[i] != comprobacion[i])
                 {
-                    igual = false; // Si encuentra una diferencia, los vectores no son iguales.
+                    igual = false;
                 }
             }
 
-            // Condición para mostrar el resultado de la comprobación.
-            Console.WriteLine(igual ?
-                "Comprobacion correcta." :
-                "Error en la comprobacion.");
+            // Mostrar el resultado de la comprobación.
+            if (igual)
+            {
+                Console.WriteLine("Comprobacion correcta.");
+            }
+            else
+            {
+                Console.WriteLine("Error en la comprobacion.");
+            }
 
-            Console.ReadKey(); // Espera a que el usuario presione una tecla para terminar.
+            Console.ReadKey(); // Espera una tecla para finalizar.
         }
 
-        // Método que rota un vector la cantidad de posiciones indicada por k.
+        // Método que rota el vector k posiciones a la derecha.
         static int[] RotarKPosiciones(int[] origen, int k)
         {
-            int[] resultado = new int[N]; // Crea un nuevo vector para guardar el resultado.
+            int[] resultado = new int[N]; // Vector donde se guarda el resultado.
 
-            // Recorre todos los elementos del vector original.
-            for (int i = 0; i < N; i++)
+            for (int i = 0; i < N; i++) // Recorre todos los elementos.
             {
-                int nuevoIndice = (i + k) % N; // Calcula la nueva posición utilizando el módulo.
+                int nuevoIndice = (i + k) % N; // Calcula la nueva posición usando módulo.
                 resultado[nuevoIndice] = origen[i]; // Coloca el elemento en su nueva posición.
             }
 
-            return resultado; // Devuelve el vector rotado al lugar donde se llamó el método.
+            return resultado; // Devuelve el vector rotado.
         }
 
-        // Método que muestra todos los elementos de un vector.
+        // Método que muestra los elementos de un vector.
         static void MostrarVector(int[] v)
         {
-            // Recorre las posiciones del vector recibido.
-            for (int i = 0; i < v.Length; i++)
+            for (int i = 0; i < v.Length; i++) // Recorre todas las posiciones.
             {
                 Console.Write(v[i] + " "); // Imprime cada elemento separado por un espacio.
             }
 
-            Console.WriteLine(); // Termina la línea después de mostrar el vector.
+            Console.WriteLine(); // Realiza un salto de línea.
         }
     }
 }
+
+
